@@ -1,0 +1,5 @@
+<!-- all.launch -->
+<launch>
+  <include file="$(find yolov5_ros)/launch/camera.launch" />
+  <include file="$(find yolov5_ros)/launch/yolo_v5.launch" />
+</launch>

@@ -1,0 +1,2 @@
+- setup-file:
+    local-name: /home/polaris/yolov5_ros/devel/setup.sh

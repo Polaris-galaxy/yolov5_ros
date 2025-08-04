@@ -1,0 +1,2 @@
+yolov5_ros:yolov5_ros_msgs
+-DCATKIN_DEVEL_PREFIX=/home/polaris/yolov5_ros/devel -DCMAKE_INSTALL_PREFIX=/home/polaris/yolov5_ros/install -G Unix Makefiles

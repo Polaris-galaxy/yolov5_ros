@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<launch>
+
+  <!-- ONNX 模型参数 -->
+  <arg name="onnx_path" default="$(find yolov5_ros)/weights/best.onnx" />  <!-- ONNX 模型路径 -->
+  <arg name="conf_threshold" default="0.3" />                              <!-- 置信度阈值 -->
+  <arg name="img_size" default="640" />                                    <!-- 模型输入尺寸 -->
+  <arg name="class_names" default="yangmao"/> 
+
+  <node pkg="yolov5_ros" type="yolo_onnx.py" name="yolov5_ros" output="screen">
+
+    <param name="onnx_path"       value="$(arg onnx_path)" />
+    <param name="conf"            value="$(arg conf_threshold)" />
+    <param name="img_size"        value="$(arg img_size)" />
+
+    <!-- ROS 话题参数 -->
+    <param name="image_topic"     value="/camera/color/image_raw" />      <!-- 输入图像话题 -->
+    <param name="pub_topic"       value="/yolov5/BoundingBoxes" />        <!-- 检测结果输出话题 -->
+    <param name="camera_frame"    value="camera_color_frame" />           <!-- 相机坐标系名称 -->
+  </node>
+
+  <node name="image_view_det" pkg="image_view" type="image_view">
+    <remap from="image" to="/yolov5/detection_image" />
+    <param name="window_name" value="YOLOv5 Detection" />
+  </node>
+
+</launch>
